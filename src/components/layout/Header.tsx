@@ -7,6 +7,7 @@ import {
   Home,
   LayoutGrid,
   Menu,
+  Newspaper,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -38,7 +39,8 @@ export const Header = () => {
     pathname === '/faq' ||
     pathname === '/help-center' ||
     pathname === '/privacy-trust' ||
-    pathname === '/join-as-business'
+    pathname === '/join-as-business' ||
+    pathname.startsWith('/blogs')
 
   useEffect(() => {
     setMounted(true)
@@ -121,6 +123,13 @@ export const Header = () => {
       color: 'bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400',
     },
     {
+      to: '/blogs',
+      label: 'Blog',
+      desc: 'Guides, tips & updates',
+      icon: Newspaper,
+      color: 'bg-cyan-50 text-cyan-600 dark:bg-cyan-950/60 dark:text-cyan-400',
+    },
+    {
       to: '/privacy-trust',
       label: 'Privacy & Trust',
       desc: 'Bank-grade encrypted chat',
@@ -136,10 +145,10 @@ export const Header = () => {
         className="sticky top-2 sm:top-3 z-50 w-full px-3 sm:px-6 lg:px-8 pointer-events-none transition-all duration-300"
       >
         <div
-          className={`pointer-events-auto mx-auto flex h-14 sm:h-16 md:h-[66px] w-full max-w-6xl items-center justify-between px-4 sm:px-6 rounded-full border transition-all duration-300 ${
+          className={`pointer-events-auto mx-auto flex h-14 sm:h-16 md:h-[66px] w-full items-center justify-between px-4 sm:px-6 rounded-full border transition-all duration-300 ${
             isScrolled
-              ? 'border-slate-300/80 bg-white/95 shadow-xl shadow-slate-900/10 backdrop-blur-md dark:border-blue-500/30 dark:bg-[#0B1528]/95 dark:shadow-black/50'
-              : 'border-slate-200/80 bg-white/90 shadow-md shadow-slate-900/5 backdrop-blur-md dark:border-white/15 dark:bg-[#0B1528]/90'
+              ? 'max-w-6xl border-slate-300/80 bg-white/95 shadow-xl shadow-slate-900/10 backdrop-blur-md dark:border-blue-500/30 dark:bg-[#0B1528]/95 dark:shadow-black/50'
+              : 'max-w-7xl border-transparent bg-white/90 shadow-none backdrop-blur-md dark:bg-[#0B1528]/90'
           }`}
         >
           {/* Brand Logo */}
@@ -229,6 +238,15 @@ export const Header = () => {
                     }
                   >
                     Help Center & FAQs
+                  </NavLink>
+                  <NavLink
+                    to="/blogs"
+                    title="SingleClik Blog"
+                    className={({ isActive }) =>
+                      `block rounded-xl px-3.5 py-2.5 text-sm transition-colors ${isActive ? 'bg-surface-2 text-brand font-semibold' : 'text-fg/80 hover:bg-surface-2 hover:text-brand'}`
+                    }
+                  >
+                    Blog
                   </NavLink>
                   <NavLink
                     to="/privacy-trust"
@@ -462,7 +480,8 @@ export const Header = () => {
                                   const Icon = item.icon
                                   const isActive =
                                     pathname === item.to ||
-                                    (item.to === '/faq' && pathname === '/help-center')
+                                    (item.to === '/faq' && pathname === '/help-center') ||
+                                    (item.to === '/blogs' && pathname.startsWith('/blogs'))
                                   return (
                                     <Link
                                       key={item.label}

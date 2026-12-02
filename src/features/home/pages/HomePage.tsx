@@ -1,4 +1,5 @@
 import { Seo } from '@/components/seo'
+import { BlogsSection } from '@/features/blog/components/BlogsSection'
 import { homeSeo } from '../seo/home.seo'
 import {
   HeroSection,
@@ -39,13 +40,16 @@ export const HomePage = () => {
       <PrivacySection />
 
       {/* 7. Testimonials / User Reviews Carousel */}
-      <TestimonialsSection />
+      <TestimonialsSection route="home" />
 
-      {/* 8. Ready to Get Started CTA Banner */}
+      {/* 8. Latest blog articles */}
+      <BlogsSection />
+
+      {/* 9. Ready to Get Started CTA Banner */}
       <CtaBannerSection />
 
-      {/* 9. Frequently Asked Questions Accordion */}
-      <FaqSection />
+      {/* 10. Frequently Asked Questions Accordion */}
+      <FaqSection route="home" />
     </>
   )
 }

@@ -96,6 +96,7 @@ Add a new color once in `@theme`, use it everywhere via `bg-X` / `text-X`. Never
 | Var | Default |
 | --- | --- |
 | `VITE_API_BASE_URL` | `https://jsonplaceholder.typicode.com` |
+| `VITE_CONTENT_API_BASE_URL` | `https://singleclik.com/api/public/api` |
 | `VITE_SITE_URL` | `https://singleclik.example.com` |
 | `VITE_SITE_NAME` | `SingleClik` |
 

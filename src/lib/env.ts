@@ -8,8 +8,12 @@ const required = (key: keyof ImportMetaEnv, fallback: string): string => {
 }
 
 export const env = {
-  apiBaseUrl: required('VITE_API_BASE_URL', 'https://jsonplaceholder.typicode.com'),
-  siteUrl: required('VITE_SITE_URL', 'https://singleclik.example.com'),
+  apiBaseUrl: "https://singleclik.com/api/public/api",
+  contentApiBaseUrl: required(
+    'VITE_CONTENT_API_BASE_URL',
+    'https://singleclik.com/api/public/api',
+  ),
+  siteUrl: required('VITE_SITE_URL', 'https://singleclik.com'),
   siteName: required('VITE_SITE_NAME', 'SingleClik'),
   isDev: import.meta.env.DEV,
   isProd: import.meta.env.PROD,

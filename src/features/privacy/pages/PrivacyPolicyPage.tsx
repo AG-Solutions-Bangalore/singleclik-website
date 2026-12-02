@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { ShieldCheck, ExternalLink, ArrowLeft, Lock, Info, Users, Clock, AlertCircle } from 'lucide-react'
 import { Seo } from '@/components/seo'
+import { ContentSections } from '@/features/home/components/ContentSections'
 import { privacySeo } from '../seo/privacy.seo'
 
 export const PrivacyPolicyPage = () => {
@@ -271,6 +272,8 @@ export const PrivacyPolicyPage = () => {
           </div>
         </div>
       </main>
+
+      <ContentSections />
     </>
   )
 }
