@@ -1,13 +1,44 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react'
-import { TESTIMONIALS } from '../constant'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react'
+import { useTestimonials } from '../hooks/useTestimonials'
 
-export const TestimonialsSection = () => {
+interface TestimonialView {
+  id: string
+  name: string
+  role: string
+  rating: number
+  quote: string
+}
+
+const clampRating = (value: string): number => {
+  const parsed = Number(value)
+  if (!Number.isFinite(parsed)) return 5
+  return Math.min(5, Math.max(0, Math.round(parsed)))
+}
+
+const initialsOf = (name: string): string => {
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('')
+  return initials || 'SC'
+}
+
+const roleFor = (testimonialFor: string): string =>
+  testimonialFor === 'join-as-business' ? 'Business Owner' : 'Verified User'
+
+export interface TestimonialsSectionProps {
+  route?: string
+}
+
+export const TestimonialsSection = ({ route = 'home' }: TestimonialsSectionProps) => {
   const [activeIndex, setActiveIndex] = useState(0)
   const [itemsPerPage, setItemsPerPage] = useState(3)
+  const { data } = useTestimonials(route)
 
-  // Responsive items per page
   useEffect(() => {
     const updateItemsPerPage = () => {
       if (window.innerWidth < 640) setItemsPerPage(1)
@@ -19,7 +50,21 @@ export const TestimonialsSection = () => {
     return () => window.removeEventListener('resize', updateItemsPerPage)
   }, [])
 
-  const totalPages = Math.ceil(TESTIMONIALS.length / itemsPerPage)
+  const items: TestimonialView[] = (data?.data ?? []).map(
+    (testimonial, index) => ({
+      id: `testimonial-${index}`,
+      name: testimonial.testimonial_client_name,
+      role: roleFor(testimonial.testimonial_for),
+      rating: clampRating(testimonial.testimonial_rating),
+      quote: testimonial.testimonial_description,
+    }),
+  )
+
+  if (items.length === 0) return null
+
+  const totalPages = Math.max(1, Math.ceil(items.length / itemsPerPage))
+  const safeActiveIndex = Math.min(activeIndex, totalPages - 1)
+  const showControls = totalPages > 1
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev === 0 ? totalPages - 1 : prev - 1))
@@ -29,9 +74,9 @@ export const TestimonialsSection = () => {
     setActiveIndex((prev) => (prev === totalPages - 1 ? 0 : prev + 1))
   }
 
-  const currentItems = TESTIMONIALS.slice(
-    activeIndex * itemsPerPage,
-    activeIndex * itemsPerPage + itemsPerPage,
+  const currentItems = items.slice(
+    safeActiveIndex * itemsPerPage,
+    safeActiveIndex * itemsPerPage + itemsPerPage,
   )
 
   return (
@@ -41,7 +86,6 @@ export const TestimonialsSection = () => {
       className="py-8 lg:py-10 bg-surface/30"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -57,24 +101,23 @@ export const TestimonialsSection = () => {
           </p>
         </motion.div>
 
-        {/* Carousel Wrapper */}
         <div className="relative mt-12">
-          {/* Previous Button */}
-          <button
-            type="button"
-            onClick={handlePrev}
-            className="absolute left-2 top-1/2 z-20 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-bg/90 backdrop-blur-sm text-fg shadow-lg transition hover:bg-brand hover:text-white hover:border-brand sm:left-0 sm:-translate-x-1/2 lg:left-2 lg:translate-x-0"
-            aria-label="Previous review"
-            title="Previous Review"
-          >
-            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-          </button>
+          {showControls && (
+            <button
+              type="button"
+              onClick={handlePrev}
+              className="absolute left-2 top-1/2 z-20 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-bg/90 backdrop-blur-sm text-fg shadow-lg transition hover:bg-brand hover:text-white hover:border-brand sm:left-0 sm:-translate-x-1/2 lg:left-2 lg:translate-x-0"
+              aria-label="Previous review"
+              title="Previous Review"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+          )}
 
-          {/* Cards Grid */}
           <div className="overflow-hidden px-2 sm:px-12 lg:px-16">
             <AnimatePresence mode="wait">
               <motion.div
-                key={activeIndex}
+                key={safeActiveIndex}
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -30 }}
@@ -90,14 +133,12 @@ export const TestimonialsSection = () => {
                     whileHover={{ y: -4 }}
                     className="relative flex flex-col justify-between rounded-2xl border border-border bg-bg p-6 shadow-sm transition-all duration-300 hover:border-brand/30 hover:shadow-md"
                   >
-                    {/* Decorative Quote Icon */}
                     <Quote
                       className="absolute right-4 top-4 h-8 w-8 text-brand/10"
                       aria-hidden="true"
                     />
 
                     <div>
-                      {/* Star Ratings */}
                       <div
                         className="flex items-center gap-1 text-accent-amber"
                         title={`${item.rating} out of 5 stars`}
@@ -109,24 +150,18 @@ export const TestimonialsSection = () => {
                         ))}
                       </div>
 
-                      {/* Quote */}
                       <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-                        "{item.quote}"
+                        &quot;{item.quote}&quot;
                       </p>
                     </div>
 
-                    {/* User Info */}
                     <div className="mt-6 flex items-center gap-3 pt-4 border-t border-border/60">
-                      <img
-                        src={item.avatar}
-                        alt={`Portrait of ${item.name} - ${item.role}`}
-                        title={`${item.name} (${item.role})`}
-                        width="44"
-                        height="44"
-                        loading="lazy"
-                        decoding="async"
-                        className="h-11 w-11 rounded-full object-cover ring-2 ring-brand/10"
-                      />
+                      <div
+                        aria-hidden="true"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-bold text-brand ring-2 ring-brand/10"
+                      >
+                        {initialsOf(item.name)}
+                      </div>
                       <div>
                         <h3 className="text-sm font-bold text-fg">{item.name}</h3>
                         <p className="text-xs text-muted">{item.role}</p>
@@ -138,37 +173,40 @@ export const TestimonialsSection = () => {
             </AnimatePresence>
           </div>
 
-          {/* Next Button */}
-          <button
-            type="button"
-            onClick={handleNext}
-            className="absolute right-2 top-1/2 z-20 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-bg/90 backdrop-blur-sm text-fg shadow-lg transition hover:bg-brand hover:text-white hover:border-brand sm:right-0 sm:translate-x-1/2 lg:right-2 lg:translate-x-0"
-            aria-label="Next review"
-            title="Next Review"
-          >
-            <ChevronRight className="h-5 w-5" aria-hidden="true" />
-          </button>
+          {showControls && (
+            <button
+              type="button"
+              onClick={handleNext}
+              className="absolute right-2 top-1/2 z-20 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-bg/90 backdrop-blur-sm text-fg shadow-lg transition hover:bg-brand hover:text-white hover:border-brand sm:right-0 sm:translate-x-1/2 lg:right-2 lg:translate-x-0"
+              aria-label="Next review"
+              title="Next Review"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          )}
         </div>
 
-        {/* Indicator dots */}
-        <div
-          className="mt-10 flex justify-center gap-2"
-          aria-label="Review pagination"
-          role="tablist"
-        >
-          {Array.from({ length: totalPages }).map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setActiveIndex(idx)}
-              role="tab"
-              aria-selected={activeIndex === idx}
-              aria-label={`Go to review page ${idx + 1}`}
-              className={`h-2 rounded-full transition-all duration-300 ${activeIndex === idx ? 'w-8 bg-brand' : 'w-2 bg-border hover:bg-muted'
+        {showControls && (
+          <div
+            className="mt-10 flex justify-center gap-2"
+            aria-label="Review pagination"
+            role="tablist"
+          >
+            {Array.from({ length: totalPages }).map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                role="tab"
+                aria-selected={safeActiveIndex === idx}
+                aria-label={`Go to review page ${idx + 1}`}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  safeActiveIndex === idx ? 'w-8 bg-brand' : 'w-2 bg-border hover:bg-muted'
                 }`}
-            />
-          ))}
-        </div>
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )

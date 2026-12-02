@@ -31,6 +31,12 @@ const JoinAsBusinessPage = lazy(() =>
 const PrivacyPolicyPage = lazy(() =>
   import('@/features/privacy/pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })),
 )
+const BlogsPage = lazy(() =>
+  import('@/features/blog/pages/BlogsPage').then((m) => ({ default: m.BlogsPage })),
+)
+const BlogDetailPage = lazy(() =>
+  import('@/features/blog/pages/BlogDetailPage').then((m) => ({ default: m.BlogDetailPage })),
+)
 const NotFoundPage = lazy(() =>
   import('@/features/not-found/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
 )
@@ -50,6 +56,10 @@ export const router = createBrowserRouter([
       { path: 'help-center', element: <FaqPage /> },
       { path: 'testimonials', element: <TestimonialsPage /> },
       { path: 'reviews', element: <TestimonialsPage /> },
+      { path: 'blogs', element: <BlogsPage /> },
+      { path: 'blogs/:blogSlug', element: <BlogDetailPage /> },
+      { path: 'blog', element: <Navigate to="/blogs" replace /> },
+      { path: 'blog/:blogSlug', element: <BlogDetailPage /> },
       { path: 'join-as-business', element: <JoinAsBusinessPage /> },
       // Legacy: /about now redirects to the canonical /about-platform.
       { path: 'about', element: <Navigate to="/about-platform" replace /> },

@@ -24,6 +24,84 @@ export interface CategoriesResponse {
   no_image_url: string
 }
 
+export interface ApiImageUrl {
+  image_for: string
+  image_url: string
+}
+
+export interface Blog {
+  id: number
+  blog_index: string
+  blog_meta_title: string | null
+  blog_meta_description: string | null
+  blog_meta_keywords: string | null
+  blog_slug: string
+  blog_title: string
+  blog_short_description: string
+  blog_description?: string
+  blog_banner_image: string
+  blog_banner_image_alt: string | null
+  blog_categories_ids: string
+  blog_front: string | number
+  blog_featured: string | number
+  blog_created_date: string
+  blog_updated_date: string | null
+  created_by: string
+  categories: string
+}
+
+export interface BlogListResponse {
+  data: Blog[]
+  image_url: ApiImageUrl[]
+}
+
+export interface BlogNavigation {
+  blog_slug: string
+  blog_title: string
+}
+
+export interface BlogDetailResponse {
+  data: Blog | null
+  image_url: ApiImageUrl[]
+  previous: BlogNavigation | null
+  next: BlogNavigation | null
+  featured: Blog[]
+  faq: FaqItem[]
+}
+
+export interface FaqItem {
+  faq_sort: string
+  faq_heading: string | null
+  faq_que: string
+  faq_ans: string
+}
+
+export interface FaqResponse {
+  data: FaqItem[]
+}
+
+export interface TestimonialItem {
+  testimonial_for: string
+  testimonial_client_name: string
+  testimonial_description: string
+  testimonial_created_date: string
+  testimonial_rating: string
+}
+
+export interface TestimonialResponse {
+  data: TestimonialItem[]
+}
+
+export interface ClientItem {
+  clients_name: string
+  clients_image: string
+}
+
+export interface ClientResponse {
+  data: ClientItem[]
+  image_url: ApiImageUrl[]
+}
+
 export interface PageMeta {
   /** Used for both <title> and og:title (if not overridden). */
   title: string

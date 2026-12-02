@@ -59,7 +59,7 @@ export const HeroSection = () => {
     <section
       id="hero"
       aria-label="Single Clik Hero Section"
-      className="relative overflow-hidden pt-4 pb-6 lg:pt-8 lg:pb-8 bg-white dark:bg-[#0B1120]"
+      className="relative overflow-hidden pt-[10vh] pb-6 lg:pb-8 bg-white dark:bg-[#0B1120]"
     >
       {/* Premium Blue Wave Background matching reference geometry */}
       <div

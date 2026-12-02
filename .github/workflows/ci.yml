@@ -38,7 +38,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          VITE_SITE_URL: https://singleclik.example.com
+          VITE_SITE_URL: https://singleclik.com
           VITE_SITE_NAME: SingleClik
           VITE_API_BASE_URL: https://jsonplaceholder.typicode.com
 

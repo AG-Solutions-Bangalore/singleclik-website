@@ -1,5 +1,5 @@
 import { Seo } from '@/components/seo'
-import { AboutSection, CtaBannerSection } from '../components'
+import { AboutSection, ContentSections, CtaBannerSection } from '../components'
 import { aboutPlatformSeo } from '../seo/platform.seo'
 
 /**
@@ -10,6 +10,7 @@ export const AboutPlatformPage = () => (
   <>
     <Seo {...aboutPlatformSeo} />
     <AboutSection />
+    <ContentSections />
     <CtaBannerSection />
   </>
 )
