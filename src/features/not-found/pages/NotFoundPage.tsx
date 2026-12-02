@@ -86,7 +86,7 @@ export const NotFoundPage = () => {
             <MailQuestion className="h-4 w-4" aria-hidden="true" />
             Think this is a mistake?
             <a
-              href="mailto:hello@singleclik.example.com?subject=Broken%20link%20report"
+              href="mailto:hello@singleclik.com?subject=Broken%20link%20report"
               className="font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded"
             >
               Report this broken link

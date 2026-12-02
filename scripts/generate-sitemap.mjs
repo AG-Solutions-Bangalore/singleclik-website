@@ -14,7 +14,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const SITE_URL = process.env.SITE_URL ?? 'https://singleclik.example.com'
+const SITE_URL = process.env.SITE_URL ?? 'https://singleclik.com'
 const CONTENT_API_URL =
   process.env.CONTENT_API_URL ?? 'https://singleclik.com/api/public/api'
 const OUTPUT = join(__dirname, '..', 'public', 'sitemap.xml')

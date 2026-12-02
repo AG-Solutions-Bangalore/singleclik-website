@@ -1,85 +1,121 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://singleclik.example.com/</loc>
+    <loc>https://singleclik.com/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://singleclik.example.com/about-platform</loc>
+    <loc>https://singleclik.com/about-platform</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://singleclik.example.com/how-it-works</loc>
+    <loc>https://singleclik.com/how-it-works</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://singleclik.example.com/categories</loc>
+    <loc>https://singleclik.com/categories</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://singleclik.example.com/privacy-trust</loc>
+    <loc>https://singleclik.com/privacy-trust</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://singleclik.example.com/faq</loc>
+    <loc>https://singleclik.com/faq</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://singleclik.example.com/testimonials</loc>
+    <loc>https://singleclik.com/testimonials</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://singleclik.example.com/join-as-business</loc>
+    <loc>https://singleclik.com/join-as-business</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://singleclik.example.com/privacy-policy</loc>
+    <loc>https://singleclik.com/privacy-policy</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://singleclik.example.com/blogs</loc>
+    <loc>https://singleclik.com/blogs</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://singleclik.example.com/blogs/how-to-find-the-right-service-provider-without-wasting-time</loc>
+    <loc>https://singleclik.com/blogs/how-to-find-the-right-service-provider-without-wasting-time</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://singleclik.example.com/blogs/why-digital-business-discovery-is-the-future</loc>
+    <loc>https://singleclik.com/blogs/why-digital-business-discovery-is-the-future</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://singleclik.example.com/blogs/how-to-find-trusted-local-businesses-and-service-providers-near-you</loc>
+    <loc>https://singleclik.com/blogs/how-to-compare-local-service-providers-before-hiring</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://singleclik.com/blogs/common-mistakes-to-avoid-when-choosing-a-service-provider</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://singleclik.com/blogs/how-to-find-reliable-professionals-for-your-everyday-needs</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://singleclik.com/blogs/why-local-business-marketplace-apps-are-becoming-popular-in-india</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://singleclik.com/blogs/how-to-connect-with-multiple-service-providers-in-one-place</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://singleclik.com/blogs/how-technology-is-changing-the-way-customers-find-local-businesses</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://singleclik.com/blogs/how-to-find-trusted-local-businesses-and-service-providers-near-you</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://singleclik.example.com/blogs/top-benefits-of-supporting-local-businesses-in-india</loc>
+    <loc>https://singleclik.com/blogs/top-benefits-of-supporting-local-businesses-in-india</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

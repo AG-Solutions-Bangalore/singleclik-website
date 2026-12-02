@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://singleclik.example.com/sitemap.xml
+Sitemap: https://singleclik.com/sitemap.xml
