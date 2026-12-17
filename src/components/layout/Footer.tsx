@@ -63,7 +63,7 @@ export const Footer = () => {
             <div className="mt-4 sm:mt-6 flex items-center gap-2.5" aria-label="Social Media Channels">
               {/* Facebook */}
               <a
-                href="https://www.facebook.com/profile.php?id=61594009292985"
+                href="https://www.facebook.com/share/1KiG9snmZz/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="apple-border-shine flex h-8 w-8 items-center justify-center rounded-full bg-slate-800/80 text-slate-300 transition hover:bg-brand hover:text-white"
@@ -77,7 +77,7 @@ export const Footer = () => {
 
               {/* Instagram */}
               <a
-                href="https://www.instagram.com/singleclik_official?igsi=MW9veGViNWhjZzQ0"
+                href="https://www.instagram.com/singleclik_official/?hl=en"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="apple-border-shine flex h-8 w-8 items-center justify-center rounded-full bg-slate-800/80 text-slate-300 transition hover:bg-accent-pink hover:text-white"
